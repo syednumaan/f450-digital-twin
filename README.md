@@ -108,3 +108,37 @@ source ~/venv-ardupilot/bin/activate
 sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON \
   --add-param-file=$HOME/f450-digital-twin/params/f450_sitl.param -w --map --console
 ```
+
+
+---
+
+## Phase 4: ROS 2 Jazzy + MAVROS Offboard Control
+- **Script:** `scripts/autonomous_takeoff.py`
+- **Capabilities:** Switches to `GUIDED`, arms motors, takes off to 5 m, hovers for 8 seconds, and lands via ROS 2 MAVROS services.
+
+### Install MAVROS
+```bash
+sudo apt update
+sudo apt install -y ros-jazzy-mavros ros-jazzy-mavros-extras
+sudo ros2 run mavros install_geographiclib_datasets.sh
+```
+
+### Launch Full Stack
+1. **Terminal 1 (Gazebo):** `gz sim -v4 -r f450_runway.sdf`
+2. **Terminal 2 (ArduPilot SITL):**
+   ```bash
+   source ~/venv-ardupilot/bin/activate
+   sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON \
+     --add-param-file=$HOME/f450-digital-twin/params/f450_sitl.param --map --console
+   ```
+   In MAVProxy, run `output add 127.0.0.1:14551`.
+3. **Terminal 3 (MAVROS):**
+   ```bash
+   source /opt/ros/jazzy/setup.bash
+   ros2 launch mavros apm.launch fcu_url:=udp://:14551@
+   ```
+4. **Terminal 4 (Autonomous Flight):**
+   ```bash
+   source /opt/ros/jazzy/setup.bash
+   python3 ~/f450-digital-twin/scripts/autonomous_takeoff.py
+   ```
