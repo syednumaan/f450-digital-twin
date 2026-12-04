@@ -95,3 +95,16 @@ gz sim -v4 -r f450_runway.sdf
 source ~/venv-ardupilot/bin/activate
 sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --map --console
 ```
+
+---
+
+## Phase 3: CrossFlight V1.1 Parameter Mirror
+- **File:** `params/f450_sitl.param`
+- **Configured Parameters:** Quad-X frame (`FRAME_CLASS=1`, `FRAME_TYPE=1`), 30° max tilt (`ANGLE_MAX=3000`), 42% hover throttle (`MOT_THST_HOVER=0.42`), and 15 m RTL altitude (`RTL_ALT=1500`).
+
+### Launch SITL with F450 Parameters
+```bash
+source ~/venv-ardupilot/bin/activate
+sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON \
+  --add-param-file=$HOME/f450-digital-twin/params/f450_sitl.param -w --map --console
+```
