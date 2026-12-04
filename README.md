@@ -4,7 +4,7 @@ A sim-to-real digital twin of an F450 quadcopter (RadioLink CrossFlight V1.1 / A
 
 ## Roadmap
 - [x] **Phase 1:** Base simulation pipeline (ArduPilot SITL + Gazebo Harmonic + `ardupilot_gazebo` plugin) verified with Iris hover test.
-- [ ] **Phase 2:** Custom F450 SDF/Xacro model (450 mm wheelbase, mass, inertia tensor, propulsion tuning).
+- [x] **Phase 2:** Custom F450 SDF/Xacro model (450 mm wheelbase, mass, inertia tensor, propulsion tuning).
 - [ ] **Phase 3:** CrossFlight V1.1 `.param` mirror for SITL.
 - [ ] **Phase 4:** ROS 2 (MAVROS / DDS) offboard control and sensor integration.
 
