@@ -70,3 +70,28 @@ arm throttle
 takeoff 5
 mode land
 ```
+
+
+
+---
+
+## Phase 2: Custom F450 Model
+- **Baseline Specs:** 1.30 kg AUW, 450 mm diagonal X-frame (motors at ±0.159 m), 1045 props, top-mounted 3S LiPo.
+- **Files:** `models/f450/model.sdf`, `models/f450/model.config`, `worlds/f450_runway.sdf`.
+
+### Launch F450 Simulation
+Add the repo to `GZ_SIM_RESOURCE_PATH` in `~/.bashrc`:
+```bash
+export GZ_SIM_RESOURCE_PATH=$HOME/f450-digital-twin/models:$HOME/f450-digital-twin/worlds:${GZ_SIM_RESOURCE_PATH}
+```
+
+**Terminal 1 (Gazebo):**
+```bash
+gz sim -v4 -r f450_runway.sdf
+```
+
+**Terminal 2 (ArduPilot SITL):**
+```bash
+source ~/venv-ardupilot/bin/activate
+sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --map --console
+```
