@@ -89,7 +89,7 @@
         </geometry>
       </visual>
 
-      <!--  <!-- 4 Brushless Motors -->
+      <!-- 4 Brushless Motors -->
       <visual name="motor_fr">
         <pose>0.159 -0.159 0.02 0 0 0</pose>
         <geometry>
@@ -124,7 +124,7 @@
             <uri>model://f450/meshes/holybro_x500_motor.dae</uri>
           </mesh>
         </geometry>
-      </visual>  -->
+      </visual>
 
       <!-- Landing Legs -->
       <visual name="leg_fr">
@@ -188,7 +188,7 @@
       <child>imu_link</child>
     </joint>
 
-    <!-- Rotor 0: Front-Right (CCW) -->
+    <!-- <!-- Rotor 0: Front-Right (CCW) -->
     <link name="rotor_0">
       <pose>0.159 -0.159 0.032 0 0 0</pose>
 
@@ -208,7 +208,7 @@
           </mesh>
         </geometry>
       </visual>
-    </link>
+    </link> -->
 
     <joint name="rotor_0_joint" type="revolute">
       <parent>base_link</parent>
