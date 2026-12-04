@@ -207,8 +207,8 @@
             <uri>model://f450/meshes/iris_prop_ccw.dae</uri>
           </mesh>
         </geometry>
-      </visual>
-    </link> -->
+      </visual> -->
+    </link> 
 
     <joint name="rotor_0_joint" type="revolute">
       <parent>base_link</parent>
