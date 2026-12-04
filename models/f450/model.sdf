@@ -3,7 +3,7 @@
   <model name="f450">
     <pose>0 0 0.10 0 0 0</pose>
 
-    <!-- Main Airframe (1.22 kg + 4x 0.02 kg rotors = 1.30 kg AUW) -->
+    <!-- Main Airframe -->
     <link name="base_link">
       <inertial>
         <mass>1.22</mass>
@@ -24,69 +24,165 @@
         </geometry>
       </collision>
 
-      <!-- Center PCB Plates -->
-      <visual name="center_plate">
-        <geometry><box><size>0.14 0.14 0.025</size></box></geometry>
-        <material><ambient>0.12 0.12 0.12 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      <!-- F450 Center Plates & Battery Mount -->
+      <visual name="center_bottom">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f450_central_bottom.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
 
-      <!-- 3S LiPo Battery (Top-Mounted) -->
-      <visual name="battery">
-        <pose>0 0 0.028 0 0 0</pose>
-        <geometry><box><size>0.105 0.035 0.025</size></box></geometry>
-        <material><ambient>0.05 0.2 0.6 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material>
+      <visual name="center_top">
+        <pose>0 0 0.036 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f450_central_top.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
 
-      <!-- Front-Right Arm (Red) -->
+      <visual name="battery_mount">
+        <pose>0 0 0.04 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f450_battery_mount.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- 4 Flamewheel Arms -->
       <visual name="arm_fr">
-        <pose>0.08 -0.08 0 0 0 -0.7854</pose>
-        <geometry><box><size>0.225 0.025 0.015</size></box></geometry>
-        <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
-      </visual>
-      <!-- Front-Left Arm (Red) -->
-      <visual name="arm_fl">
-        <pose>0.08 0.08 0 0 0 0.7854</pose>
-        <geometry><box><size>0.225 0.025 0.015</size></box></geometry>
-        <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
-      </visual>
-      <!-- Back-Left Arm (White) -->
-      <visual name="arm_bl">
-        <pose>-0.08 0.08 0 0 0 -0.7854</pose>
-        <geometry><box><size>0.225 0.025 0.015</size></box></geometry>
-        <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
-      </visual>
-      <!-- Back-Right Arm (White) -->
-      <visual name="arm_br">
-        <pose>-0.08 -0.08 0 0 0 0.7854</pose>
-        <geometry><box><size>0.225 0.025 0.015</size></box></geometry>
-        <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        <pose>0 0 0 0 0 -0.7854</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_arm.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
 
-      <!-- Landing Skids -->
-      <visual name="skid_left">
-        <pose>0 0.08 -0.075 0 0 0</pose>
-        <geometry><box><size>0.20 0.012 0.012</size></box></geometry>
-        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      <visual name="arm_fl">
+        <pose>0 0 0 0 0 0.7854</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_arm.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
-      <visual name="skid_right">
-        <pose>0 -0.08 -0.075 0 0 0</pose>
-        <geometry><box><size>0.20 0.012 0.012</size></box></geometry>
-        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+
+      <visual name="arm_bl">
+        <pose>0 0 0 0 0 2.3562</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_arm.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
+
+      <visual name="arm_br">
+        <pose>0 0 0 0 0 -2.3562</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_arm.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- 4 Brushless Motors -->
+      <visual name="motor_fr">
+        <pose>0.159 -0.159 0.02 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/holybro_x500_motor.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="motor_fl">
+        <pose>0.159 0.159 0.02 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/holybro_x500_motor.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="motor_bl">
+        <pose>-0.159 0.159 0.02 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/holybro_x500_motor.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="motor_br">
+        <pose>-0.159 -0.159 0.02 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/holybro_x500_motor.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- Landing Legs -->
+      <visual name="leg_fr">
+        <pose>0.11 -0.11 -0.08 0 0 -0.7854</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_leg_170mm.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="leg_fl">
+        <pose>0.11 0.11 -0.08 0 0 0.7854</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_leg_170mm.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="leg_bl">
+        <pose>-0.11 0.11 -0.08 0 0 2.3562</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_leg_170mm.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="leg_br">
+        <pose>-0.11 -0.11 -0.08 0 0 -2.3562</pose>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/dji_f550_leg_170mm.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+
     </link>
 
     <!-- IMU Link -->
     <link name="imu_link">
       <inertial>
         <mass>0.015</mass>
-        <inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz></inertia>
+        <inertia>
+          <ixx>1e-5</ixx>
+          <iyy>1e-5</iyy>
+          <izz>1e-5</izz>
+        </inertia>
       </inertial>
+
       <sensor name="imu_sensor" type="imu">
         <pose degrees="true">0 0 0 180 0 0</pose>
         <always_on>1</always_on>
         <update_rate>1000</update_rate>
       </sensor>
     </link>
+
     <joint name="imu_joint" type="fixed">
       <parent>base_link</parent>
       <child>imu_link</child>
@@ -95,73 +191,125 @@
     <!-- Rotor 0: Front-Right (CCW) -->
     <link name="rotor_0">
       <pose>0.159 -0.159 0.032 0 0 0</pose>
+
       <inertial>
         <mass>0.02</mass>
-        <inertia><ixx>1e-5</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia>
+        <inertia>
+          <ixx>1e-5</ixx>
+          <iyy>1e-4</iyy>
+          <izz>1e-4</izz>
+        </inertia>
       </inertial>
+
       <visual name="prop_0">
-        <geometry><box><size>0.254 0.022 0.004</size></box></geometry>
-        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/iris_prop_ccw.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
     </link>
+
     <joint name="rotor_0_joint" type="revolute">
       <parent>base_link</parent>
       <child>rotor_0</child>
-      <axis><xyz>0 0 1</xyz><dynamics><damping>0.004</damping></dynamics></axis>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics><damping>0.004</damping></dynamics>
+      </axis>
     </joint>
 
     <!-- Rotor 1: Back-Left (CCW) -->
     <link name="rotor_1">
       <pose>-0.159 0.159 0.032 0 0 0</pose>
+
       <inertial>
         <mass>0.02</mass>
-        <inertia><ixx>1e-5</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia>
+        <inertia>
+          <ixx>1e-5</ixx>
+          <iyy>1e-4</iyy>
+          <izz>1e-4</izz>
+        </inertia>
       </inertial>
+
       <visual name="prop_1">
-        <geometry><box><size>0.254 0.022 0.004</size></box></geometry>
-        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/iris_prop_ccw.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
     </link>
+
     <joint name="rotor_1_joint" type="revolute">
       <parent>base_link</parent>
       <child>rotor_1</child>
-      <axis><xyz>0 0 1</xyz><dynamics><damping>0.004</damping></dynamics></axis>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics><damping>0.004</damping></dynamics>
+      </axis>
     </joint>
 
     <!-- Rotor 2: Front-Left (CW) -->
     <link name="rotor_2">
       <pose>0.159 0.159 0.032 0 0 0</pose>
+
       <inertial>
         <mass>0.02</mass>
-        <inertia><ixx>1e-5</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia>
+        <inertia>
+          <ixx>1e-5</ixx>
+          <iyy>1e-4</iyy>
+          <izz>1e-4</izz>
+        </inertia>
       </inertial>
+
       <visual name="prop_2">
-        <geometry><box><size>0.254 0.022 0.004</size></box></geometry>
-        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/iris_prop_cw.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
     </link>
+
     <joint name="rotor_2_joint" type="revolute">
       <parent>base_link</parent>
       <child>rotor_2</child>
-      <axis><xyz>0 0 1</xyz><dynamics><damping>0.004</damping></dynamics></axis>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics><damping>0.004</damping></dynamics>
+      </axis>
     </joint>
 
     <!-- Rotor 3: Back-Right (CW) -->
     <link name="rotor_3">
       <pose>-0.159 -0.159 0.032 0 0 0</pose>
+
       <inertial>
         <mass>0.02</mass>
-        <inertia><ixx>1e-5</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia>
+        <inertia>
+          <ixx>1e-5</ixx>
+          <iyy>1e-4</iyy>
+          <izz>1e-4</izz>
+        </inertia>
       </inertial>
+
       <visual name="prop_3">
-        <geometry><box><size>0.254 0.022 0.004</size></box></geometry>
-        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        <geometry>
+          <mesh>
+            <uri>model://f450/meshes/iris_prop_cw.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
     </link>
+
     <joint name="rotor_3_joint" type="revolute">
       <parent>base_link</parent>
       <child>rotor_3</child>
-      <axis><xyz>0 0 1</xyz><dynamics><damping>0.004</damping></dynamics></axis>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics><damping>0.004</damping></dynamics>
+      </axis>
     </joint>
 
     <!-- Gazebo Harmonic Plugins -->
@@ -176,6 +324,7 @@
       <cp>0.084 0 0</cp><forward>0 1 0</forward><upward>0 0 1</upward>
       <link_name>rotor_0</link_name>
     </plugin>
+
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <a0>0.3</a0><alpha_stall>1.4</alpha_stall><cla>4.25</cla><cda>0.10</cda>
       <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall>
@@ -191,6 +340,7 @@
       <cp>0.084 0 0</cp><forward>0 1 0</forward><upward>0 0 1</upward>
       <link_name>rotor_1</link_name>
     </plugin>
+
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <a0>0.3</a0><alpha_stall>1.4</alpha_stall><cla>4.25</cla><cda>0.10</cda>
       <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall>
@@ -206,6 +356,7 @@
       <cp>0.084 0 0</cp><forward>0 -1 0</forward><upward>0 0 1</upward>
       <link_name>rotor_2</link_name>
     </plugin>
+
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <a0>0.3</a0><alpha_stall>1.4</alpha_stall><cla>4.25</cla><cda>0.10</cda>
       <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall>
@@ -221,6 +372,7 @@
       <cp>0.084 0 0</cp><forward>0 -1 0</forward><upward>0 0 1</upward>
       <link_name>rotor_3</link_name>
     </plugin>
+
     <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
       <a0>0.3</a0><alpha_stall>1.4</alpha_stall><cla>4.25</cla><cda>0.10</cda>
       <cla_stall>-0.025</cla_stall><cda_stall>0.0</cda_stall>
@@ -233,12 +385,15 @@
     <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>rotor_0_joint</joint_name>
     </plugin>
+
     <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>rotor_1_joint</joint_name>
     </plugin>
+
     <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>rotor_2_joint</joint_name>
     </plugin>
+
     <plugin filename="gz-sim-apply-joint-force-system" name="gz::sim::systems::ApplyJointForce">
       <joint_name>rotor_3_joint</joint_name>
     </plugin>
@@ -265,6 +420,7 @@
         <i_max>0</i_max><i_min>0</i_min>
         <cmd_max>2.5</cmd_max><cmd_min>-2.5</cmd_min>
       </control>
+
       <control channel="1">
         <jointName>rotor_1_joint</jointName>
         <useForce>1</useForce>
@@ -277,6 +433,7 @@
         <i_max>0</i_max><i_min>0</i_min>
         <cmd_max>2.5</cmd_max><cmd_min>-2.5</cmd_min>
       </control>
+
       <control channel="2">
         <jointName>rotor_2_joint</jointName>
         <useForce>1</useForce>
@@ -289,6 +446,7 @@
         <i_max>0</i_max><i_min>0</i_min>
         <cmd_max>2.5</cmd_max><cmd_min>-2.5</cmd_min>
       </control>
+
       <control channel="3">
         <jointName>rotor_3_joint</jointName>
         <useForce>1</useForce>
@@ -302,5 +460,6 @@
         <cmd_max>2.5</cmd_max><cmd_min>-2.5</cmd_min>
       </control>
     </plugin>
+
   </model>
 </sdf>
