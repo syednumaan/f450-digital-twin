@@ -89,7 +89,7 @@
         </geometry>
       </visual>
 
-      <!-- 4 Brushless Motors -->
+      /*<!-- 4 Brushless Motors -->
       <visual name="motor_fr">
         <pose>0.159 -0.159 0.02 0 0 0</pose>
         <geometry>
@@ -124,7 +124,7 @@
             <uri>model://f450/meshes/holybro_x500_motor.dae</uri>
           </mesh>
         </geometry>
-      </visual>
+      </visual>*/
 
       <!-- Landing Legs -->
       <visual name="leg_fr">
