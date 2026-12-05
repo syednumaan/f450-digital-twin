@@ -131,13 +131,18 @@ sudo ros2 run mavros install_geographiclib_datasets.sh
    sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON \
      --add-param-file=$HOME/f450-digital-twin/params/f450_sitl.param --map --console
    ```
+  # including the path
+   ~/ardupilot/Tools/autotest/sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON \
+  --add-param-file=$HOME/f450-digital-twin/params/f450_sitl.param --map --console
+
+   
    In MAVProxy, run `output add 127.0.0.1:14551`.
-3. **Terminal 3 (MAVROS):**
+4. **Terminal 3 (MAVROS):**
    ```bash
    source /opt/ros/jazzy/setup.bash
    ros2 launch mavros apm.launch fcu_url:=udp://:14551@
    ```
-4. **Terminal 4 (Autonomous Flight):**
+5. **Terminal 4 (Autonomous Flight):**
    ```bash
    source /opt/ros/jazzy/setup.bash
    python3 ~/f450-digital-twin/scripts/autonomous_takeoff.py
